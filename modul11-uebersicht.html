@@ -2795,10 +2795,10 @@ function lehrerInit(){
     try{localStorage.removeItem("m11quizwrong");}catch(e){}}
   function heute(){var last=[];try{last=JSON.parse(localStorage.getItem(LKEY)||"[]");if(!Array.isArray(last))last=[];}catch(e){last=[];}
     var rep=LESS.filter(function(l){return db[l.id]&&due(l.id);}),neu=LESS.filter(function(l){return !db[l.id];});
-    var pool=rep.length?rep:neu;if(!pool.length)return null;
+    var pool=(rep.length&&neu.length)?(tag().done%2===0?neu:rep):(rep.length?rep:neu);if(!pool.length)return null;
     var chs=[];pool.forEach(function(l){if(chs.indexOf(l.ch)<0)chs.push(l.ch);});
-    var fresh=chs.filter(function(c){return last.indexOf(c)<0;}),c=fresh.length?fresh[0]:chs.sort(function(a,b){return last.indexOf(b)-last.indexOf(a);})[0];
-    return pool.filter(function(l){return l.ch===c;})[0];}
+    var fresh=chs.filter(function(c){return last.indexOf(c)<0;}),c=fresh.length?fresh[Math.floor(Math.random()*fresh.length)]:chs.sort(function(a,b){return last.indexOf(b)-last.indexOf(a);})[0];
+    var lc=pool.filter(function(l){return l.ch===c;});return lc[Math.floor(Math.random()*lc.length)];}
   function heuteBtn(){var t=tag(),h=heute();if(!h)return '<p>Alles erledigt. Nichts mehr fällig.</p>';
     var fertig=t.done>=t.q;
     return (fertig?'<p class="lfertig">Für heute fertig ✓</p>':'')+'<button type="button" class="lgo lheute" data-l="'+h.id+'">'+(fertig?'Trotzdem weiter':'▶ Heute lernen')+' <span class="lhz">'+Math.min(t.done,t.q)+' / '+t.q+'</span></button>';}
